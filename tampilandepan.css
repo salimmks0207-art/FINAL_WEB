@@ -1,0 +1,662 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #000000;       /*  aksen/garis pinggir samping kamar tersedia*/
+  --green-dark: #f5b041;  /* tombol Login & Judul Kamar tersedia sama pesan kamar */
+  --green-nav: #3b5e2b;   /*  untuk background Navbar */
+  --gold: #f5b041;    /*warna JUDUL KOS*/
+  --white: #ffffff;
+  --text-dark: #1a1a1a;
+  --overlay: rgba(0,0,0,0.45);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f5f5;
+}
+
+/* ── NAVBAR ── */
+nav {
+  background: var(--green-nav);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 24px;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.nav-brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  background: white;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0;
+  flex: 1;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0 14px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(0,0,0,0.15);
+}
+
+/* Dropdown */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown > a::after {
+  content: ' ▾';
+  font-size: 0.7rem;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  min-width: 160px;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.nav-dropdown:hover .dropdown-menu { display: block; }
+
+.dropdown-menu a {
+  color: #333 !important;
+  height: auto !important;
+  padding: 10px 16px !important;
+  display: block !important;
+}
+
+.dropdown-menu a:hover { background: #f0f0f0 !important; }
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  
+}
+
+.btn-nav {
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: 0.2s;
+}
+
+.btn-register {
+  background: var(--white);
+  color: var(--green-dark);
+}
+
+.btn-register:hover { background: #e8f5e9; }
+
+.btn-login {
+  background-color: #8d4004; /* Coklat sesuai gambar */
+    color: #ffffff; /* Teks putih bersih */
+    padding: 6px 16px; /* Ukuran proporsional, ramping dan tidak gemuk */
+    border: 1.5px solid #ffffff; /* Garis tepi putih yang lebih tipis dan tegas */
+    border-radius: 4px; /* Sudut sedikit saja membulat */
+    cursor: pointer;
+    font-family: inherit; /* Mengikuti font navbar agar serasi */
+    font-weight: bold;
+    font-size: 14px; /* Ukuran pas untuk navbar */
+    outline: none; /* Menghilangkan efek garis biru bawaan browser saat diklik */
+    box-shadow: none; /* Memastikan tidak ada bayangan 3D jelek dari browser */
+    transition: all 0.2s ease-in-out;;
+}
+
+.btn-login:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* Efek transparan putih ala kaca */
+    color: #ffffff;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: linear-gradient(135deg, #b0bec5 0%, #78909c 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.60) 0%,
+    rgba(0,0,0,0.35) 55%,
+    rgba(0,0,0,0.05) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 56px;
+  max-width: 600px;
+}
+
+.hero-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 5.2rem;
+  line-height: 1.1;
+  color: #f5b041;
+  text-shadow: 2px 3px 8px rgba(0,0,0,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 28px;
+  text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-hero {
+  padding: 10px 22px;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.btn-download {
+  background: #1565c0;
+  color: #fff;
+}
+
+.btn-android {
+  background: #fff;
+  color: #333;
+}
+
+.btn-pesan {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--green-nav); /* Menggunakan warna cokelat nav kamu */
+  color: var(--white);
+  padding: 8px 0;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.btn-pesan:hover {
+  background-color: #a7a6a4; 
+}
+
+/* ── TOMBOL KAMAR PENUH ── */
+.btn-penuh {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: #9e9e9e; /* Warna abu-abu yang menandakan tidak aktif */
+  color: #f5f5f5;
+  padding: 8px 0;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: not-allowed; /* Kursor berubah menjadi tanda dilarang (silang) */
+  pointer-events: none;
+}
+
+/* ── SECTION CARDS ── */
+.section {
+  padding: 48px 56px;
+}
+
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.6rem;
+  color: var(--green-dark);
+  margin-bottom: 24px;
+  border-left: 5px solid var(--green);
+  padding-left: 12px;
+  text-transform: uppercase;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+}
+
+.card-img {
+ width: 100%;
+  height: 200px; /* Pastikan tingginya sudah ditambah agar lebih pas */
+  object-fit: cover;
+  background: linear-gradient(135deg, #cfd8dc, #90a4ae);
+  display: block;
+  /* Tambahkan baris ini agar efek zoomnya halus, tidak kaget */
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-img {
+  transform: scale(1.1); /* Gambar membesar 10% */
+}
+
+.card-body {
+  padding: 14px 16px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.card-meta {
+  font-size: 0.78rem;
+  color: #777;
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-action {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease, margin-top 0.3s ease;
+}
+
+.card:hover .card-action {
+  max-height: 50px; /* Memberi ruang untuk tombol */
+  opacity: 1;       /* Membuat tombol terlihat */
+  margin-top: 15px; /* Memberi jarak antara tombol dan harga */
+}
+
+.float-wa {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 30px;     /* Jarak dari bawah layar */
+  right: 30px;      /* Jarak dari kanan layar */
+  background-color: #25d366; /* Hijau khas WhatsApp */
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 32px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 9999;    /* Memastikan tombol selalu ada di tumpukan paling atas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.float-wa:hover {
+  transform: scale(1.1); /* Tombol membesar sedikit */
+  background-color: #1ebe57; /* Hijau sedikit lebih gelap */
+  color: #fff;
+}
+
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.badge-green { background: #e8f5e9; color: #2e7d32; }
+.badge-orange { background: #fff3e0; color: #e65100; }
+
+/* ── FOOTER ── */
+footer {
+  background: #287d1b;
+  color: #cfd8dc;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+}
+
+footer a { color: var(--green); text-decoration: none; }
+
+/* ── POPUP MODAL PEMESANAN ── */
+.modal {
+  display: none; /* Disembunyikan secara default */
+  position: fixed;
+  z-index: 9999; /* Memastikan berada di paling depan */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Efek background gelap */
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px); /* Efek blur estetik */
+}
+
+.modal-content {
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: modalMuncul 0.3s ease-out;
+}
+
+/* Animasi popup muncul */
+@keyframes modalMuncul {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: #777;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover { color: #d32f2f; }
+
+.modal-content h3 {
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+
+.modal-content p {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.input-group { margin-bottom: 15px; }
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  transition: border 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--green-nav);
+}
+
+
+.btn-lanjut {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background-color: var(--green-dark);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-lanjut:hover {
+  background-color: #7e401a;
+}
+
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero { height: 340px; }
+  .hero-content { padding: 0 24px; }
+  .hero-title { font-size: 2rem; }
+  .section { padding: 32px 20px; }
+  .nav-links { display: none; }
+} /* <--- NAH, KURUNG KURAWAL PENUTUPNYA HARUSNYA DI SINI! */
+
+
+/* ========================================================= */
+/* KODE DI BAWAH INI SEKARANG BERADA DI LUAR BLOK RESPONSIVE */
+/* ========================================================= */
+
+/* ── ICON SHOW/HIDE PASSWORD ── */
+.input-group {
+  position: relative; 
+}
+
+.input-group input#password {
+  padding-right: 40px; 
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 34px; 
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #777;
+  user-select: none; 
+  transition: transform 0.2s;
+}
+
+.toggle-password:hover {
+  transform: scale(1.2); 
+}
+
+/* ── CSS TAMBAHAN UNTUK STEP PEMBAYARAN ── */
+.order-summary {
+  background: #f9f9f9;
+  border: 1px dashed #ccc;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+/* ── CSS PILIHAN BANK (HOVER MUNCUL REKENING) ── */
+.bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.bank-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.bank-item:hover {
+  border-color: var(--green-nav);
+  background: #fefaf6; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+
+.bank-logo-img {
+  width: 70px;          /* Mengatur lebar logo */
+  height: 30px;         /* Membatasi tinggi agar seragam */
+  object-fit: contain;  /* Memastikan logo tidak gepeng/distorsi */
+  object-position: left center; /* Menempelkan logo ke sisi kiri */
+}
+.logo-bca { background: #0066AE; }
+.logo-mandiri { background: #003D79; color: #ffffff; }
+.logo-bri { background: #ffffff; color: #002ea3; }
+
+.bank-rek {
+  text-align: right;
+  opacity: 0; 
+  transform: translateX(20px); 
+  transition: all 0.3s ease;
+}
+
+.bank-item:hover .bank-rek {
+  opacity: 1;
+  transform: translateX(0); 
+}
+
+.bank-rek p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.bank-rek h5 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--green-dark);
+  letter-spacing: 1px;
+}
+
+.item-tunai:hover {
+  border-color: #2e7d32 !important; /* Warna hijau khas uang */
+  background: #f1f8e9 !important;
+}
+
+.item-tunai .bank-rek h5 {
+  color: #2e7d32 !important;
+}
+
+/* ── MODAL PILIH ROLE LOGIN (ALA MAMIKOS) ── */
+.role-card {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.role-card:hover {
+    border-color: #2e7d32; /* Warna hijau khas Bulopa */
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+    transform: translateY(-3px);
+}
+
+.role-icon {
+    font-size: 45px;
+    margin-right: 20px;
+}

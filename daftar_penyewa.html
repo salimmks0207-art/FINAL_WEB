@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Penyewa - Bulopa Kos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="tampilandepan.css"/>
+</head>
+<body style="display:flex; justify-content:center; align-items:center; height:100vh; background:#f5f5f5; margin: 0;">
+
+    <div class="modal-content" style="position: relative; display: block; margin: auto;">
+        
+        <h3>Buat Akun Penyewa</h3>
+        <p>Lengkapi data diri Anda untuk mulai menyewa kamar.</p>
+
+        <form action="proses_daftar.php" method="POST">
+            
+            <div class="input-group">
+                <label for="username">Buat Username</label>
+                <input type="text" id="username" name="username" placeholder="Buat nama pengguna" required>
+            </div>
+
+            <div class="input-group" style="position: relative;">
+                <label for="password">Buat Password</label>
+                <input type="password" id="password" name="password" placeholder="Minimal 5 karakter" required>
+                <i class="toggle-password fas fa-eye-slash" id="togglePassword" style="position: absolute; right: 12px; top: 38px; cursor: pointer; color: #777;"></i>
+            </div>
+
+            <div class="input-group">
+                <label for="telepon">Nomor Telepon / WA</label>
+                <input type="tel" id="telepon" name="telepon" placeholder="08xxxxxxxxxx" required>
+            </div>
+
+            <div class="input-group">
+                <label for="asal">Asal Daerah</label>
+                <input type="text" id="asal" name="asal" placeholder="Kota / Kabupaten asal" required>
+            </div>
+
+            <button type="submit" class="btn-lanjut" style="background-color: #2e7d32;">Daftar Sekarang</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: #555;">
+            Sudah punya akun? <a href="login_penyewa.html" style="color: #b75011; font-weight: 600; text-decoration: none;">Masuk di sini</a>
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Tangkap pesan jika username sudah ada
+        const urlParams = new URLSearchParams(window.location.search);
+        if(urlParams.get('pesan') === 'ada') {
+            alert("Username ini sudah dipakai orang lain! Silakan pilih nama lain.");
+        }
+    </script>
+</body>
+</html>

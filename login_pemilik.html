@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Pemilik - Bulopa Kos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #1e272e; /* Warna gelap khas Admin Panel */
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .admin-box { 
+            background-color: #2f3640; /* Kotak sedikit lebih terang dari background */
+            padding: 40px; 
+            border-radius: 12px; 
+            width: 100%; 
+            max-width: 380px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            text-align: center; 
+            border-top: 6px solid #893c16; /* Garis atas menggunakan warna emas/coklat Bulopa */
+        }
+        .admin-box h2 { 
+            color: #f5f6fa; 
+            margin-top: 0;
+            margin-bottom: 5px; 
+            font-size: 1.6rem; 
+            font-weight: 700;
+        }
+        .admin-box p { 
+            color: #7f8fa6; 
+            font-size: 0.9rem; 
+            margin-bottom: 30px; 
+        }
+        .input-admin { 
+            margin-bottom: 20px; 
+            position: relative; 
+        }
+        /* Icon di sebelah kiri input */
+        .input-admin i.icon-left { 
+            position: absolute; 
+            left: 15px; 
+            top: 14px; 
+            color: #7f8fa6; 
+            font-size: 1.1rem;
+        }
+        .input-admin input { 
+            width: 100%; 
+            padding: 12px 12px 12px 45px; /* Padding kiri dilonggarkan untuk tempat icon */
+            background-color: #1e272e; 
+            border: 1px solid #4a5460; 
+            color: white; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            outline: none; 
+            transition: 0.3s; 
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+        .input-admin input:focus { 
+            border-color: #3b5e2b; 
+            box-shadow: 0 0 0 2px rgba(137, 60, 22, 0.2);
+        }
+        .input-admin input::placeholder {
+            color: #7f8fa6;
+        }
+        .btn-admin { 
+            background-color: #f5b041; /* Warna tombol Bulopa */
+            color: white; 
+            padding: 14px; 
+            border: none; 
+            border-radius: 8px; 
+            width: 100%; 
+            font-size: 1rem; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: 0.3s; 
+            font-family: 'Poppins', sans-serif;
+            margin-top: 10px;
+        }
+        .btn-admin:hover { 
+            background-color: #6b2e10; 
+        }
+        .link-kembali { 
+            display: block; 
+            margin-top: 25px; 
+            color: #7f8fa6; 
+            text-decoration: none; 
+            font-size: 0.9rem; 
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .link-kembali:hover { 
+            color: #f5f6fa; 
+        }
+        
+        /* Icon mata untuk password di sebelah kanan */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 14px;
+            cursor: pointer;
+            color: #7f8fa6;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+        .toggle-password:hover {
+            color: #f5f6fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-box">
+        <h2>PEMILIK KOST</h2>
+        <p>Akses khusus Pemilik Bulopa Kos</p>
+        
+        <form action="proses_login.php" method="POST">
+           <input type="hidden" name="role_login" value="pemilik">
+            
+            <div class="input-admin">
+                <i class="fas fa-user icon-left"></i>
+                <input type="text" name="username" placeholder="Username Pemilik" required>
+            </div>
+            
+            <div class="input-admin">
+                <i class="fas fa-lock icon-left"></i>
+                <input type="password" id="password" name="password" placeholder="Password Pemilik" required>
+                <i class="fas fa-eye-slash toggle-password" id="togglePassword"></i>
+            </div>
+            
+            <button type="submit" class="btn-admin">Masuk Dashboard</button>
+        </form>
+        
+        <a href="tampildepan.php" class="link-kembali"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+    </div>
+
+   <script src="script.js"></script>
+</body>
+</body>
+</html>
